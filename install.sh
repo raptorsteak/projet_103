@@ -1,5 +1,5 @@
-echo "installation/mise a jour des utilitaires"
-echo "liste des paquets installer dans ce script :"
+echo "install/update of all the packages"
+echo "list of all packages that will be installed:"
 echo "- wireshark"
 echo "- Fail2Ban"
 echo "- GNuPG"
@@ -19,8 +19,13 @@ sudo apt install -y git
 sudo apt install -y aircrack-ng
 sudo apt install -y code
 
+echo "moving jail.local"
 sudo mv jail.local /etc/fail2ban/
+
+echo "moving site.service"
 sudo mv site.service /etc/systemd/system/
+
+echo "starting all services"
 sudo systemctl enable site.service
 sudo systemctl start site.service
 sudo systemctl enable fail2ban
