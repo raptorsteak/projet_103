@@ -25,43 +25,43 @@ def T(id, name, cat, binary, desc, ex, gui=None, note="", help_args=None):
 
 
 TOOLS = [
-    # --- Trafic ---
-    T("wireshark", "Wireshark", "Analyse de trafic", "wireshark",
-      "Analyseur de paquets graphique. Permet d'inspecter chaque trame d'une capture en direct ou d'un fichier .pcap.",
-      ["Choisir l'interface (eth0), cliquer sur l'aileron pour capturer",
-       "Filtre d'affichage : http || dns", "Filtre : ip.addr == 192.168.1.10"],
-      gui=["wireshark"], note="Pour capturer sans être root : sudo usermod -aG wireshark $USER puis se reconnecter."),
     # --- Défense ---
     T("fail2ban", "Fail2ban", "Détection / défense", "fail2ban-client",
-      "Bannit automatiquement les adresses qui font trop de tentatives de connexion ratées.",
+      "Bannit automatiquement les adresses qui font trop de tentatives de connexion ratées. https://fail2ban.readthedocs.io/en/latest/",
       ["sudo fail2ban-client status", "sudo fail2ban-client status sshd", "sudo fail2ban-client unban 192.168.1.50"],help_args=["-h"]),
     # --- Wi-Fi ---
     T("aircrack", "Aircrack-ng", "Wi-Fi", "aircrack-ng",
-      "Suite d'audit Wi-Fi (capture et test de clés WPA).",
+      "Suite d'audit Wi-Fi (capture et test de clés WPA). https://www.aircrack-ng.org/doku.php?id=getting_started",
       ["sudo airmon-ng start wlan1", "sudo airodump-ng wlan1mon", "aircrack-ng -w liste.txt capture.cap"],
       note="Nécessite une carte Wi-Fi USB compatible mode monitor.", help_args=["-h"]),
     # --- Chiffrement / réseau ---
     T("gpg", "GnuPG", "Chiffrement", "gpg",
-      "Chiffrement et signature de fichiers, gestion de clés.",
+      "Chiffrement et signature de fichiers, gestion de clés.https://www.gnupg.org/documentation/",
       ["gpg --full-generate-key", "gpg -c fichier.txt", "gpg --verify fichier.sig"],help_args=["--help"]),
     T("openssl", "OpenSSL", "Chiffrement", "openssl",
       "Certificats, chiffrement, tests de connexions TLS.",
       ["openssl s_client -connect 192.168.1.10:443", "openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem -days 365"],help_args=["help"]),
     # --- Pare-feu ---
     T("nftables", "nftables", "Pare-feu", "nft",
-      "Filtrage de paquets au niveau du noyau Linux.",
+      "Filtrage de paquets au niveau du noyau Linux. https://wiki.nftables.org/wiki-nftables/index.php/Main_Page",
       ["sudo nft list ruleset", "sudo nft add rule inet filter input tcp dport 22 accept"], help_args=["--help"]),
         # --- Développement ---
     T("vscode", "Visual Studio Code", "Développement", "code",
-      "Éditeur de code multiplateforme pour développer en Python, HTML, JavaScript et autres langages.",
+      "Éditeur de code multiplateforme. https://code.visualstudio.com/docs",
       ["code .", "code fichier.py", "code --version"],
       gui=["code"]),
 
     # --- Accès distant ---
     T("putty", "PuTTY", "Accès distant / SSH", "putty",
-      "Client SSH graphique permettant de se connecter à des serveurs distants.",
+      "Client SSH graphique permettant de se connecter à des serveurs distants.https://the.earth.li/~sgtatham/putty/0.85/htmldoc/",
       ["putty", "putty -ssh utilisateur@192.168.1.10"],
-      gui=["putty"])
+      gui=["putty"]),
+    # --- Trafic ---
+    T("wireshark", "Wireshark", "Analyse de trafic", "wireshark",
+      "Analyseur de paquets graphique. https://www.wireshark.org/docs/",
+      ["Choisir l'interface (eth0), cliquer sur l'aileron pour capturer",
+       "Filtre d'affichage : http || dns", "Filtre : ip.addr == 192.168.1.10"],
+      gui=["wireshark"], note="Pour capturer sans être root : sudo usermod -aG wireshark $USER puis se reconnecter.")
 ]
 BY_ID = {t["id"]: t for t in TOOLS}
 
