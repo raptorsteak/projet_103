@@ -23,3 +23,6 @@ sudo mv jail.local /etc/fail2ban/
 sudo mv site.service /etc/systemd/system/
 sudo systemctl enable site.service
 sudo systemctl start site.service
+sudo systemctl enable fail2ban
+sudo systemctl start fail2ban
+sudo systemctl restart fail2ban
