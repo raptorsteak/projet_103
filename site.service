@@ -4,9 +4,9 @@ After=network.target
 
 [Service]
 Type=simple
-User=user01
-WorkingDirectory=~/website
-ExecStart=/usr/bin/python3 ~/website/server.py
+User=%i
+WorkingDirectory=~
+ExecStart=/usr/bin/python3 website/server.py
 Restart=always
 RestartSec=5
 
