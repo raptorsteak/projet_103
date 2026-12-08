@@ -5,8 +5,8 @@ After=network.target
 [Service]
 Type=simple
 User=user01
-WorkingDirectory=/home/user01/workspace
-ExecStart=/usr/bin/python3 /home/user01/workspace/server.py
+WorkingDirectory=~/website
+ExecStart=/usr/bin/python3 ~/website/server.py
 Restart=always
 RestartSec=5
 

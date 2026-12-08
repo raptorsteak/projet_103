@@ -22,6 +22,10 @@ sudo apt install -y code
 echo "moving jail.local"
 sudo mv jail.local /etc/fail2ban/
 
+echo "create directory for website"
+mkdir ~/website
+mv server.py ~/website
+
 echo "moving site.service"
 sudo mv site.service /etc/systemd/system/
 
