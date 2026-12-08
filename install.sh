@@ -27,11 +27,11 @@ mkdir ~/website
 mv server.py ~/website
 
 echo "moving site.service"
-sudo mv site.service /etc/systemd/system/
+sudo mv site@.service /etc/systemd/system/
 
 echo "starting all services"
-sudo systemctl enable site.service
-sudo systemctl start site.service
+sudo systemctl enable site@$(whoami).service
+sudo systemctl start site@$(whoami).service
 sudo systemctl enable fail2ban
 sudo systemctl start fail2ban
 sudo systemctl restart fail2ban
