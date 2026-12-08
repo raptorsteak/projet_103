@@ -18,3 +18,8 @@ sudo apt install -y nftables
 sudo apt install -y git
 sudo apt install -y aircrack-ng
 sudo apt install -y code
+
+sudo mv jail.local /etc/fail2ban/
+sudo mv site.service /etc/systemd/system/
+sudo systemctl enable site.service
+sudo systemctl start site.service
